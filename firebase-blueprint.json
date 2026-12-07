@@ -1,0 +1,66 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile data stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user ID from Firebase Auth." },
+        "displayName": { "type": "string", "description": "The display name of the user." },
+        "email": { "type": "string", "format": "email", "description": "The email address of the user." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The URL of the user's profile photo." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "The role of the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the user profile was created." }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Production": {
+      "title": "Production",
+      "description": "A cinematic production created by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the production." },
+        "userId": { "type": "string", "description": "The ID of the user who created the production." },
+        "type": { "type": "string", "enum": ["meme", "explain", "roast", "script", "poster", "faceswap", "visual"], "description": "The type of production." },
+        "title": { "type": "string", "description": "The title of the production." },
+        "script": { "type": "string", "description": "The generated script text." },
+        "audioUrl": { "type": "string", "format": "uri", "description": "The URL of the generated audio." },
+        "voiceStatus": { "type": "string", "enum": ["Draft", "Generating", "Ready"], "description": "The status of the voice synthesis." },
+        "images": { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "List of generated image URLs." },
+        "settings": { "type": "object", "description": "The generation settings used." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the production was created." }
+      },
+      "required": ["id", "userId", "type", "title", "createdAt"]
+    },
+    "ClonedVoice": {
+      "title": "ClonedVoice",
+      "description": "A neural voice clone created by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the cloned voice." },
+        "userId": { "type": "string", "description": "The ID of the user who created the clone." },
+        "name": { "type": "string", "description": "The name of the cloned voice." },
+        "baseVoice": { "type": "string", "description": "The base voice used for cloning." },
+        "settings": { "type": "object", "description": "The neural settings for the clone." },
+        "recordingUrl": { "type": "string", "format": "uri", "description": "The URL of the voice sample recording." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the clone was created." }
+      },
+      "required": ["id", "userId", "name", "baseVoice", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Stores user profile information."
+    },
+    "/users/{userId}/productions/{productionId}": {
+      "schema": { "$ref": "Production" },
+      "description": "Stores the production history for a user."
+    },
+    "/users/{userId}/voices/{voiceId}": {
+      "schema": { "$ref": "ClonedVoice" },
+      "description": "Stores the cloned voices for a user."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Remix: MotiveAI - Cinematic Voice \u0026 Poster Generator",
+  "description": "High-end AI movie assistant for explaining, roasting, and visualizing cinema with human-like neural voices.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
